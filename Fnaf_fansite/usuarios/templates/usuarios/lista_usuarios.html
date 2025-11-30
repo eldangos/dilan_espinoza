@@ -1,0 +1,130 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Personal - FNAF{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="font-family: 'Nosifer'; color: #f44336;">
+        Personal Registrado
+    </h2>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle text-center rounded-3 overflow-hidden shadow-lg" style="border: 1px solid #444;">
+            <thead class="table-secondary text-dark">
+                <tr>
+                    <th scope="col">Avatar</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Cargo (Grupo)</th>
+                    <th scope="col">Fecha Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>
+                        {% if usuario.perfilusuario.avatar %}
+                            <img src="{{ usuario.perfilusuario.avatar.url }}" 
+                                 alt="Avatar" 
+                                 class="rounded-circle border border-2 border-secondary"
+                                 style="width: 50px; height: 50px; object-fit: cover;">
+                        {% else %}
+                            <img src="https://ui-avatars.com/api/?name={{ usuario.username }}&background=f44336&color=fff&size=128&bold=true" 
+                                 alt="Avatar Genérico" 
+                                 class="rounded-circle border border-2 border-danger"
+                                 style="width: 50px; height: 50px; object-fit: cover;">
+                        {% endif %}
+                    </td>
+
+                    <td class="fw-semibold text-light">{{ usuario.username }}</td>
+
+                    <td class="text-light">{{ usuario.email }}</td>
+
+                    <td>
+                        {% if usuario.groups.all %}
+                            {% for group in usuario.groups.all %}
+                                {% if group.name == 'Guardias' %}
+                                    <span class="badge bg-secondary border border-secondary p-2">
+                                        🛡️ Guardia
+                                    </span>
+                                {% elif group.name == 'Tecnicos' %}
+                                    <span class="badge bg-danger border border-danger p-2">
+                                        🔧 Técnico
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-info p-2">{{ group.name }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            <span class="badge bg-transparent border border-secondary text-white p-2" style="opacity: 0.8;">
+                                Sin Asignar
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-light">{{ usuario.date_joined|date:"d/m/Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-secondary py-5">
+                        <h4>No hay personal registrado.</h4>
+                        <p>Utiliza los botones de abajo para contratar gente.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if usuarios.has_other_pages %}
+    <div class="d-flex justify-content-center mt-4">
+        <nav aria-label="Paginación">
+            <ul class="pagination pagination-dark">
+                
+                {% if usuarios.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-light border-secondary" href="?page={{ usuarios.previous_page_number }}">Anterior</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link bg-dark text-secondary border-secondary" style="opacity: 0.5;">Anterior</span>
+                    </li>
+                {% endif %}
+
+                {% for num in usuarios.paginator.page_range %}
+                    {% if usuarios.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link bg-danger border-danger text-light">{{ num }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link bg-dark text-light border-secondary" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if usuarios.has_next %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-light border-secondary" href="?page={{ usuarios.next_page_number }}">Siguiente</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link bg-dark text-secondary border-secondary" style="opacity: 0.5;">Siguiente</span>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+    <div class="text-center mt-5 mb-5">
+        <a href="{% url 'registro_guardia' %}" class="btn btn-outline-light me-3 px-4 py-2">
+            📝 Nuevo Guardia
+        </a>
+        <a href="{% url 'registro_tecnico' %}" class="btn btn-outline-danger px-4 py-2">
+            🛠️ Nuevo Técnico
+        </a>
+    </div>
+
+</div>
+{% endblock %}

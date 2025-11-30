@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}ACCESO DENEGADO - SISTEMA DE SEGURIDAD{% endblock %}
+
+{% block content %}
+<div class="container d-flex flex-column justify-content-center align-items-center" style="min-height: 60vh;">
+    
+    <h1 style="font-family: 'Nosifer'; color: #f44336; font-size: 4rem; text-shadow: 0 0 10px red; text-align: center;">
+        ACCESO DENEGADO
+    </h1>
+
+    <div class="alert alert-danger mt-4 text-center border-danger bg-black" style="border: 2px dashed #f44336; max-width: 600px;">
+        <h4 class="text-uppercase" style="letter-spacing: 2px;">⚠️ Violación de Protocolo Detectada ⚠️</h4>
+        <p class="mt-3 text-light">
+            No tienes los credenciales de seguridad nivel 5 para acceder a esta área.
+            <br><br>
+            La administración ha sido notificada de este intento.
+        </p>
+    </div>
+
+    <a href="/" class="btn btn-outline-light mt-5 px-5 py-2">
+        < Volver a la zona segura
+    </a>
+
+</div>
+
+<style>
+    /* Efecto de parpadeo rojo en el fondo */
+    body {
+        animation: security-breach 2s infinite;
+    }
+    @keyframes security-breach {
+        0% { background-color: #000; }
+        50% { background-color: #1a0000; } /* Rojo muy oscuro */
+        100% { background-color: #000; }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Home - FNAF Fan Site{% endblock %}
+{% block banner %}Bienvenido a Freddy Fazbear’s Pizza{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-10 col-lg-8">
+        <h2 class="text-center mb-4" style="color: #f44336; font-family: 'Nosifer', cursive; text-shadow: 3px 3px 0px #000;">
+            ¿QUÉ ES FNAF?
+        </h2>
+        
+        <p style="color: #e0e0e0; font-size: 1.2rem; line-height: 1.8; text-align: justify; border-left: 3px solid #f44336; padding-left: 20px;">
+            <b style="color: #f44336;">Five Nights at Freddy’s</b> es una saga de videojuegos de terror creada por Scott Cawthon. 
+            El jugador asume el papel de un guardia de seguridad nocturno que debe sobrevivir en una pizzería 
+            infestada por animatrónicos que cobran vida durante la noche.
+        </p>
+    </div>
+</div>
+
+<hr style="border-color: #333; margin-bottom: 3rem;">
+
+<div class="row align-items-center mb-5">
+    
+    <div class="col-md-7 order-2 order-md-1">
+        <p style="color: #ccc; font-size: 1.1rem; line-height: 1.7; text-align: justify;">
+            A lo largo de la saga, el juego combina <b class="text-light">estrategia, jumpscares y una narrativa misteriosa</b> 
+            que ha dado origen a teorías infinitas.
+        </p>
+
+        <p style="color: #ccc; font-size: 1rem; line-height: 1.7; text-align: justify;">
+            El éxito de este juego condujo a lo que se conoce hoy en día como la franquicia de Five Nights at Freddy's, 
+            con varias secuelas, spin-offs, libros, mercancía, una adaptación cinematográfica producida por 
+            <span style="color: #ffa500;">Blumhouse Productions</span> y una atracción de terror en desarrollo.
+        </p>
+        
+        <p style="color: #999; font-size: 0.9rem;">
+            Ganó muchos seguidores, principalmente conocidos por generar teorías y rumores de su trama y sus misterios; 
+            inspiró varias creaciones hechas por fanáticos, como animaciones, canciones, fanarts y fangames.
+        </p>
+    </div>
+
+    <div class="col-md-5 order-1 order-md-2 text-center mb-4 mb-md-0">
+        <img src="https://th.bing.com/th/id/OIP.gOcO5BEtBVVNM9bsM4tmkwHaGA?w=215&h=180&c=7&r=0&o=7&dpr=1.4&pid=1.7&rm=3" 
+             alt="Freddy Fazbear" 
+             class="img-fluid"
+             style="max-height: 350px; filter: drop-shadow(0 0 15px rgba(200, 0, 0, 0.4)); animation: float 6s ease-in-out infinite;">
+    </div>
+</div>
+
+
+<style>
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contrato Guardia - FNAF{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card p-4" style="background-color: #0a0a0a; border: 2px solid #555;">
+            <h2 class="text-center text-secondary mb-2">Solicitud de Empleo</h2>
+            <h3 class="text-center mb-4 text-white" style="font-family: 'Nosifer';">GUARDIA NOCTURNO</h3>
+            
+            <div class="alert alert-secondary text-center" style="background-color: #222; border-color: #444; color: #ddd;">
+                <small><strong>Permisos:</strong> Ver cámaras y reportar apariciones.</small>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-secondary w-100 mt-3">FIRMAR CONTRATO</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

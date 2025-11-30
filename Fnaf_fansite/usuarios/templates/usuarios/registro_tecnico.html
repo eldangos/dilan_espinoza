@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Acceso Técnico - FNAF{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card p-4" style="background-color: #1a0505; border: 2px solid #f44336;">
+            <h2 class="text-center text-danger mb-2">Acceso Administrativo</h2>
+            <h3 class="text-center mb-4 text-white" style="font-family: 'Nosifer';">NIVEL: TÉCNICO / DUEÑO</h3>
+            
+            <div class="alert alert-danger text-center" style="background-color: #330000; border-color: #660000; color: #ffcccc;">
+                <small>⚠️ <strong>Advertencia:</strong> Control total sobre el sistema.</small>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-danger w-100 mt-3">REGISTRAR ACCESO</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

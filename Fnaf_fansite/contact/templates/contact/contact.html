@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contacto - FNAF Fan Site{% endblock %}
+{% block banner %}Envíanos un mensaje{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        
+        {% if success %}
+            <div class="alert" style="background-color: #f44336; color: white; border: none; text-align: center; font-weight: bold; font-size: 1.2em; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                ¡Mensaje recibido! (Simulación)
+            </div>
+        {% endif %}
+        
+        <h2 style="text-align: center;">Formulario de Contacto</h2>
+        <p style="text-align: center; color: #ccc;">
+            ¿Tienes preguntas o sugerencias? ¡Háznoslo saber!
+        </p>
+
+        <form action="" method="POST" novalidate>
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary w-100 mt-3">
+                Enviar Mensaje
+            </button>
+            <p class="text-center mt-2" style="color: #999;">
+            </p>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

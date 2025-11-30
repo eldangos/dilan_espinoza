@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+
+{% block title %}Consumo de API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4" style="font-family: 'Nosifer'; color: #00ff00;">
+        Datos desde la API
+    </h1>
+    
+
+    <div class="row justify-content-center">
+        {% for juego in juegos_api %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg" style="background-color: #0a0a0a; border: 1px solid #00ff00;">
+                <div class="card-body">
+                    <h5 class="card-title text-light fw-bold">{{ juego.titulo }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ juego.anio }}</h6>
+                    <p class="card-text text-secondary small">
+                        {{ juego.descripcion|truncatechars:100 }}
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent border-top border-secondary text-end">
+                    <small class="text-muted">ID API: {{ juego.id }}</small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-light">
+            <p>No se pudieron cargar los datos de la API.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

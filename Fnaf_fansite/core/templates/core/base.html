@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}FNAF Fan Site{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'core/css/custom.css' %}">
+
+    <link rel="icon" type="image/png" href="https://www.bing.com/th/id/OIP.pYMBZTzrk034SZMPi8cdVgHaHa?w=174&h=211&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.4&pid=3.1&rm=2">
+
+    <style>
+        body { font-family: 'Roboto', sans-serif; background: #0a0a0a; color: #eee; }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines-overlay"></div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #000; border-bottom: 2px solid #f44336;">
+        <div class="container">
+            
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'core:home' %}">
+                <img src="https://www.bing.com/th/id/OIP.pYMBZTzrk034SZMPi8cdVgHaHa?w=174&h=211&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.4&pid=3.1&rm=2" 
+                     alt="Logo" 
+                     width="35" height="35" 
+                     class="d-inline-block align-text-top me-2 rounded-circle"
+                     style="border: 1px solid #f44336;">
+                <span style="font-family: 'Nosifer'; color: #f44336; text-shadow: 0 0 6px #ff0000;">
+                    FNAF
+                </span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:foro' %}">Lore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:quest' %}">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:gallery' %}">Galería</a></li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'consumo_list' %}" style="color: #00ff00; font-weight: bold;">
+                            API Externa
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact:contact_page' %}">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'lista' %}">Usuarios</a></li>
+                    
+                    <li class="nav-item border-start ms-3 ps-3 d-flex align-items-center">
+                        {% if user.is_authenticated %}
+                            <div class="dropdown">
+                                <a class="nav-link dropdown-toggle text-warning fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+                                    Hola, {{ user.username }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    {% if user.is_staff %}
+                                        <li>
+                                            <a class="dropdown-item" href="/admin/" target="_blank">
+                                                🛠️ Ir al Panel Admin
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    
+                                    <li><hr class="dropdown-divider"></li>
+                                    
+                                    <li>
+                                        <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="dropdown-item text-danger">Cerrar Sesión</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        {% else %}
+                            <a class="btn btn-outline-danger btn-sm" href="{% url 'login' %}">
+                                Login / Registro
+                            </a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="banner text-center" style="background: #000; padding: 40px 0;">
+        <h1 style="font-family: 'Nosifer'; color: #ffa500; text-shadow: 2px 2px 8px #000;">
+            {% block banner %}Bienvenido a Freddy’s{% endblock %}
+        </h1>
+    </div>
+
+    <main class="container my-5" style="min-height: 50vh;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-4" style="background: #000; color: #777; border-top: 2px solid #f44336;">
+        <p style="color: #eee; font-size: 1.1em;">
+            <strong>Juegos Registrados en la Saga: {{ total_juegos }}</strong>
+        </p>
+
+        <p>© 2025 FNAF Fan Site</p>
+        <p>
+            <a href="#" style="color: #e91e63; text-decoration: none;">YouTube</a> | 
+            <a href="#" style="color: #e91e63; text-decoration: none;">Wiki</a> | 
+            <a href="#" style="color: #e91e63; text-decoration: none;">Twitter</a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{% extends "core/base.html" %}
+
+{% block title %}Galería - FNAF Fan Site{% endblock %}
+{% block banner %}Los animatrónicos de Freddy’s{% endblock %}
+
+{% block content %}
+
+<div class="container mb-4">
+    <form method="GET" action="{% url 'core:gallery' %}" class="row g-3 justify-content-center">
+        
+        <div class="col-md-4">
+            <label for="filtro_juego" class="form-label">Filtrar por Juego:</label>
+            <select name="filtro_juego" id="filtro_juego" class="form-select">
+                <option value="">Todos los Juegos</option>
+                {% for juego in juegos_disponibles %}
+                    <option value="{{ juego.id }}" {% if juego.id|stringformat:"s" == juego_seleccionado %}selected{% endif %}>
+                        {{ juego.titulo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label for="filtro_tipo" class="form-label">Filtrar por Tipo:</label>
+            <select name="filtro_tipo" id="filtro_tipo" class="form-select">
+                <option value="">Todos los Tipos</option>
+                {% for tipo in tipos_disponibles %}
+                    <option value="{{ tipo }}" {% if tipo == tipo_seleccionado %}selected{% endif %}>
+                        {{ tipo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+        </div>
+    </form>
+</div>
+
+<hr> <div class="row text-center mt-4">
+    
+    {% for aparicion in apariciones_list %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                
+                <div class_name="card-body">
+                    <h5 class="card-title">{{ aparicion.personaje.nombre }}</h5>
+                    <p class="card-text">
+                        <strong>Juego:</strong> {{ aparicion.juego.titulo }} <br>
+                        <strong>Tipo:</strong> {{ aparicion.personaje.tipo }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <h3>No se encontraron resultados</h3>
+            <p>Intenta con otros filtros o agrega datos en el panel de Admin.</p>
+        </div>
+    {% endfor %}
+
+</div> 
+{% endblock %}
+
+

@@ -1,0 +1,26 @@
+superuser:
+    root
+    root123
+
+Tecnicos:
+    dangotchi
+    tecnico123
+    
+    Henry
+    tecnico123
+
+    William
+    tecnico123
+
+Guardias:
+    Mike 
+    guardia123
+
+    Jeremy
+    guardia123
+
+    Michael
+    guardia123
+
+
+pip install django-crispy-forms crispy-bootstrap5 djangorestframework requests Pillow
